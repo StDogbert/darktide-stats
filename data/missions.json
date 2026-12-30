@@ -1,0 +1,272 @@
+[
+{
+"file": "darktide-mission-2026-12-27-2238-enclavum-baross-won",
+"date": "2026-12-27T22:38:48",
+"mission": "Enclavum Baross",
+"difficulty": "Auric",
+"duration": "30:27",
+"result": "won",
+"character": "Dilbert (Arbitrator)"
+},
+{
+"file": "darktide-mission-2026-12-27-2341-excise-vault-lost",
+"date": "2026-12-27T23:41:22",
+"mission": "Excise Vault Spireside-13",
+"difficulty": "Auric",
+"duration": "39:24",
+"result": "lost",
+"character": "Dilbert (Arbitrator)"
+},
+{
+"file": "darktide-mission-2026-12-28-0022-clandestium-gloriana-won",
+"date": "2026-12-28T00:22:44",
+"mission": "Clandestium Gloriana",
+"difficulty": "Auric",
+"duration": "28:42",
+"result": "won",
+"character": "Dilbert (Arbitrator)"
+},
+{
+"file": "darktide-mission-2026-12-28-0102-ascension-riser-31-won",
+"date": "2026-12-28T01:02:06",
+"mission": "Ascension Riser 31",
+"difficulty": "Malice",
+"duration": "21:36",
+"result": "won",
+"character": "Dilbert (Arbitrator)"
+},
+{
+"file": "darktide-mission-2026-12-28-2330-consignment-yard-hl-17-36-won",
+"date": "2026-12-28T23:30:48",
+"mission": "Consignment Yard HL-17-36",
+"difficulty": "Malice",
+"duration": "18:49",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-28-2355-relay-station-trs-150-won",
+"date": "2026-12-28T23:55:51",
+"mission": "Relay Station TRS-150",
+"difficulty": "Heresy",
+"duration": "18:55",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-29-0040-relay-station-trs-150-won",
+"date": "2026-12-29T00:40:43",
+"mission": "Relay Station TRS-150",
+"difficulty": "Heresy",
+"duration": "21:13",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-29-0118-warren-6-19-won",
+"date": "2026-12-29T01:18:45",
+"mission": "Warren 6-19",
+"difficulty": "Heresy",
+"duration": "26:44",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-29-1053-rolling-steel-lost",
+"date": "2026-12-29T10:53:10",
+"mission": "Rolling Steel",
+"difficulty": "Damnation",
+"duration": "03:01",
+"result": "lost",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-29-1146-rolling-steel-won",
+"date": "2026-12-29T11:46:14",
+"mission": "Rolling Steel",
+"difficulty": "Damnation",
+"duration": "08:01",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-29-1543-rolling-steel-won",
+"date": "2026-12-29T15:43:50",
+"mission": "Rolling Steel",
+"difficulty": "Damnation",
+"duration": "11:06",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-29-1604-rolling-steel-won",
+"date": "2026-12-29T16:04:55",
+"mission": "Rolling Steel",
+"difficulty": "Auric",
+"duration": "09:32",
+"result": "won",
+"character": "Dilbert (Arbitrator)"
+},
+{
+"file": "darktide-mission-2026-12-29-1927-chasm-station-hl-16-11-won",
+"date": "2026-12-29T19:27:56",
+"mission": "Chasm Station HL-16-11",
+"difficulty": "Auric",
+"duration": "19:08",
+"result": "won",
+"character": "Dilbert (Arbitrator)"
+},
+{
+"file": "darktide-mission-2026-12-29-1950-enclavum-baross-won",
+"date": "2026-12-29T19:50:26",
+"mission": "Enclavum Baross",
+"difficulty": "Damnation",
+"duration": "12:40",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-29-2025-comms-plex-154-2f-won",
+"date": "2026-12-29T20:25:25",
+"mission": "Comms-Plex 154/2f",
+"difficulty": "Damnation",
+"duration": "24:01",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-29-2153-excise-vault-spireside-13-won",
+"date": "2026-12-29T21:53:44",
+"mission": "Excise Vault Spireside-13",
+"difficulty": "Auric",
+"duration": "20:48",
+"result": "won",
+"character": "Dilbert (Arbitrator)"
+},
+{
+"file": "darktide-mission-2026-12-29-2245-enclavum-baross-won",
+"date": "2026-12-29T22:45:11",
+"mission": "Enclavum Baross",
+"difficulty": "Heresy",
+"duration": "27:42",
+"result": "won",
+"character": "Techbert (Skitarii)"
+},
+{
+"file": "darktide-mission-2026-12-29-2331-comms-plex-154-2f-won",
+"date": "2026-12-29T23:31:01",
+"mission": "Comms-Plex 154/2f",
+"difficulty": "Damnation",
+"duration": "22:49",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-30-0008-vigil-station-oblivium-won",
+"date": "2026-12-30T00:08:24",
+"mission": "Vigil Station Oblivium",
+"difficulty": "Damnation",
+"duration": "10:44",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-30-0032-chasm-station-hl-16-11-won",
+"date": "2026-12-30T00:32:47",
+"mission": "Chasm Station HL-16-11",
+"difficulty": "Auric",
+"duration": "18:10",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-30-0117-comms-plex-154-2f-won",
+"date": "2026-12-30T01:17:25",
+"mission": "Comms-Plex 154/2f",
+"difficulty": "Auric",
+"duration": "22:05",
+"result": "won",
+"character": "Dilbert (Arbitrator)"
+},
+{
+"file": "darktide-mission-2026-12-30-0218-warren-6-19-won",
+"date": "2026-12-30T02:18:49",
+"mission": "Warren 6-19",
+"difficulty": "Damnation",
+"duration": "27:29",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-30-0245-power-matrix-hl-17-36-lost",
+"date": "2026-12-30T02:45:02",
+"mission": "Power Matrix HL-17-36",
+"difficulty": "Heresy",
+"duration": "11:54",
+"result": "lost",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-30-0812-rolling-steel-won",
+"date": "2026-12-30T08:12:53",
+"mission": "Rolling Steel",
+"difficulty": "Heresy",
+"duration": "09:13",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-30-0912-magistrati-oubliette-tm8-707-won",
+"date": "2026-12-30T09:12:08",
+"mission": "Magistrati Oubliette TM8-707",
+"difficulty": "Heresy",
+"duration": "14:42",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-30-0952-mercantile-hl-70-04-won",
+"date": "2026-12-30T09:52:05",
+"mission": "Mercantile HL-70-04",
+"difficulty": "Heresy",
+"duration": "27:35",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-30-1508-ascension-riser-31-won",
+"date": "2026-12-30T15:08:56",
+"mission": "Ascension Riser 31",
+"difficulty": "Damnation",
+"duration": "30:30",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-30-1554-archivum-sycorax-won",
+"date": "2026-12-30T15:54:54",
+"mission": "Archivum Sycorax",
+"difficulty": "Damnation",
+"duration": "28:21",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-30-1633-silo-cluster-18-66-a-won",
+"date": "2026-12-30T16:33:38",
+"mission": "Silo Cluster 18-66/a",
+"difficulty": "Damnation",
+"duration": "20:28",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-30-1756-enclavum-baross-won",
+"date": "2026-12-30T17:56:57",
+"mission": "Enclavum Baross",
+"difficulty": "Auric",
+"duration": "24:53",
+"result": "won",
+"character": "Dilbert (Arbitrator)"
+}
+]
