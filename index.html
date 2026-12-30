@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Darktide stats</title>
+<meta name="description" content="Darktide mission stats per character and build, updated automatically from a Steam Deck after each game.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#121417);--panel:light-dark(#ffffff,#1b1e23);--ink:light-dark(#16181c,#e9e7e2);--muted:light-dark(#5d6168,#9aa0a8);--line:light-dark(#e2e0da,#2b2f36);--grid:light-dark(#ecebe6,#262a30);--accent:light-dark(#9a2b1f,#e0705e);--ref:light-dark(#8a8f96,#6c727a);--ok:light-dark(#1d7a46,#4fc184);--bad:light-dark(#b3261e,#f07167)}
 *{box-sizing:border-box;min-width:0}
@@ -32,22 +33,33 @@ th{color:var(--muted);font-weight:600}
 td.l,th.l{text-align:left}
 a{color:var(--accent)}
 .err{color:var(--bad)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.tabs button,.diffs button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer;text-align:left}
+.tabs button small{display:block;color:var(--muted);font-size:12px}
+.tabs button[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tabs button[aria-selected=true] small{color:#fff;opacity:.85}
+.diffs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.diffs button{padding:6px 12px;min-height:36px;font-size:14px}
+.diffs button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:600}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
-  <h1>Is the Arbitrator getting better?</h1>
+  <h1>Darktide: am I getting better?</h1>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <div class="diffs" id="diffs" role="group" aria-label="Difficulty"></div>
   <p class="lede" id="lede">Loading mission data…</p>
   <div class="tiles" id="tiles"></div>
-  <p class="note">Tiles compare the newer half of the Auric Arbitrator runs with the older half, weighted by mission length. Green is better, red is worse. Health lost and hits count only damage that got through toughness.</p>
+  <p class="note">Tiles compare the newer half of this build's runs at the selected difficulty with the older half, weighted by mission length. Green is better, red is worse. Health lost and hits count only damage that got through toughness. Only missions at level 20+ (20+ talent points) are counted.</p>
 
   <h2>Offence: damage and kills</h2>
-  <p class="hint">Each dot is one mission, oldest on the left. Dashed line: trend across Auric runs. Hollow dots: non-Auric runs, left out of the trend.</p>
+  <p class="hint">Each dot is one mission with this build, oldest on the left. Dashed line: trend at the selected difficulty. Hollow dots: other difficulties, left out of the trend and the tiles.</p>
   <div class="grid" id="g-off"></div>
   <h2>Survival: what gets through</h2>
   <div class="grid" id="g-def"></div>
 
-  <h2>Arbitrator missions</h2>
+  <h2>Missions with this build</h2>
   <div class="scroll"><table id="t-arb"></table></div>
 
   <h2>All mission logs</h2>
@@ -57,36 +69,51 @@ a{color:var(--accent)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script>
 {
-const OFF=[['dmg_per_min','Damage per minute',1],['dmg_share','Share of team damage (%)',1],['elites_per_min','Elites killed per minute',1],['specials_per_min','Specials killed per minute',1],['stagger_per_min','Enemies staggered per minute',1]];
-const DEF=[['hp_per_min','Health lost per minute',0],['hp_share','Share of team health lost (%)',0],['hits_per_100_aggro','Hits that cost health, per 100 enemies drawn',0],['hp_per_hit','Health lost per hit',0],['downs_per_hour','Downs per hour',0],['disabled_per_hour','Times disabled per hour',0]];
-const TILES=[['dmg_per_min','Damage per minute',r=>r.dmg,r=>r.minutes,1,0,1],['hp_per_min','Health lost per minute',r=>r.hp,r=>r.minutes,1,1,0],['hits_per_100_aggro','Hits per 100 enemies drawn',r=>r.hits,r=>r.aggro,100,1,0],['downs_per_hour','Downs per hour',r=>r.downs,r=>r.minutes,60,1,0],['dmg_share','Share of team damage (%)',r=>r.dmg,r=>r.dmg_team,100,1,1]];
+const OFF=[['dmg_per_min','Damage per minute'],['dmg_share','Share of team damage (%)'],['melee_per_min','Melee damage per minute'],['ranged_per_min','Ranged damage per minute'],['elites_per_min','Elites killed per minute'],['specials_per_min','Specials killed per minute'],['stagger_per_min','Enemies staggered per minute'],['debuffs_per_min','Debuffs applied per minute']];
+const DEF=[['hp_per_min','Health lost per minute'],['hp_share','Share of team health lost (%)'],['aggro_share','Share of enemies drawn to you (%)'],['hits_per_100_aggro','Hits that cost health, per 100 enemies drawn'],['hp_per_hit','Health lost per hit'],['downs_per_hour','Downs per hour'],['disabled_per_hour','Times disabled per hour'],['blocked_per_min','Melee attacks blocked per minute']];
+const TILES=[['dmg_per_min','Damage per minute',r=>r.dmg,r=>r.minutes,1,1],['hp_per_min','Health lost per minute',r=>r.hp,r=>r.minutes,1,0],['hits_per_100_aggro','Hits per 100 enemies drawn',r=>r.hits,r=>r.aggro,100,0],['downs_per_hour','Downs per hour',r=>r.downs,r=>r.minutes,60,0],['dmg_share','Share of team damage',r=>r.dmg,r=>r.dmg_team,100,1],['hp_share','Share of team health lost',r=>r.hp,r=>r.hp_team,100,0]];
+const BIG=new Set(['dmg_per_min','melee_per_min','ranged_per_min']);
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const when=s=>(+s.slice(8,10))+' '+MON[+s.slice(5,7)-1]+' '+s.slice(11,16);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nf=(k,v)=>v==null?'—':k==='dmg_per_min'?d3.format(',')(Math.round(v)):d3.format('.1f')(v);
-let RUNS=[];
+const slug=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const nf=(k,v)=>v==null?'—':BIG.has(k)?d3.format(',')(Math.round(v)):d3.format('.1f')(v);
+let GROUPS=[],CUR=null,DIFF=null;
 
+function groupsFrom(rows){
+  const m=new Map();
+  for(const r of rows.filter(r=>r.level20)){const k=r.character+'|'+r.build;if(!m.has(k))m.set(k,{id:slug(r.character+' '+r.build),character:r.character,cls:r.class,build:r.build,runs:[]});m.get(k).runs.push(r);}
+  const g=[...m.values()];g.forEach(x=>x.runs.sort((a,b)=>a.date<b.date?-1:1));
+  return g.sort((a,b)=>a.character.localeCompare(b.character)||b.runs.length-a.runs.length);
+}
+function mostPlayed(runs){const c=d3.rollup(runs,v=>d3.sum(v,r=>r.minutes),r=>r.difficulty);return [...c].sort((a,b)=>b[1]-a[1])[0][0];}
+const inDiff=r=>DIFF==='All'||r.difficulty===DIFF;
+
+function renderTabs(){
+  document.getElementById('tabs').innerHTML=GROUPS.map(g=>`<button role="tab" data-id="${g.id}" aria-selected="${g===CUR}">${esc(g.character)} · ${esc(g.cls)}<small>${esc(g.build)} · ${g.runs.length} runs</small></button>`).join('');
+  const ds=['All',...['Auric','Damnation','Heresy','Malice','Uprising','Sedition'].filter(d=>CUR.runs.some(r=>r.difficulty===d)),...[...new Set(CUR.runs.map(r=>r.difficulty))].filter(d=>!['Auric','Damnation','Heresy','Malice','Uprising','Sedition'].includes(d))];
+  document.getElementById('diffs').innerHTML=ds.map(d=>{const n=d==='All'?CUR.runs.length:CUR.runs.filter(r=>r.difficulty===d).length;return `<button data-d="${esc(d)}" aria-pressed="${d===DIFF}">${esc(d)} (${n})</button>`}).join('');
+}
 function tiles(){
-  const a=RUNS.filter(r=>r.difficulty==='Auric'),n=Math.floor(a.length/2);
-  if(n<1){document.getElementById('lede').textContent='Not enough Auric runs yet to compare.';return;}
+  const a=CUR.runs.filter(inDiff),n=Math.floor(a.length/2);
+  const T=document.getElementById('tiles'),L=document.getElementById('lede');
+  if(n<1){T.innerHTML='';L.textContent=`Only ${a.length} run${a.length===1?'':'s'} at this difficulty: play a few more to see a trend.`;return;}
   const E=a.slice(0,n),R=a.slice(a.length-n);
   const agg=(rs,num,den,k)=>{const d=d3.sum(rs,den);return d?k*d3.sum(rs,num)/d:null};
-  const out=TILES.map(([key,label,num,den,k,dp,up])=>{const e=agg(E,num,den,k),c=agg(R,num,den,k),ch=e?Math.round(100*(c-e)/e):null;return {key,label,e,c,ch,good:ch==null||ch===0?null:(up?ch>0:ch<0)}});
+  const out=TILES.map(([key,label,num,den,k,up])=>{const e=agg(E,num,den,k),c=agg(R,num,den,k),ch=e?Math.round(100*(c-e)/e):null;return {key,label,e,c,ch,good:ch==null||ch===0?null:(up?ch>0:ch<0)}});
   const span=x=>x.ch==null?'—':`<b class="${x.good===null?'':x.good?'good':'bad'}">${x.ch>0?'+':''}${x.ch}%</b>`;
-  document.getElementById('tiles').innerHTML=out.slice(0,4).map(x=>`<div class="card"><h3>${x.label}</h3><div class="big">${nf(x.key,x.c)}</div><div class="sub">${span(x)} vs first ${n} Auric runs (${nf(x.key,x.e)})</div></div>`).join('');
-  const g=k=>out.find(x=>x.key===k);
-  const better=out.filter(x=>x.good).length;
-  document.getElementById('lede').innerHTML=`Last ${n} Auric runs against the first ${n}: damage per minute ${span(g('dmg_per_min'))}, health lost per minute ${span(g('hp_per_min'))}, hits per 100 enemies drawn ${span(g('hits_per_100_aggro'))}, downs per hour ${span(g('downs_per_hour'))}. Better on ${better} of ${out.length} measures.`;
+  T.innerHTML=out.slice(0,4).map(x=>`<div class="card"><h3>${x.label}</h3><div class="big">${nf(x.key,x.c)}</div><div class="sub">${span(x)} vs first ${n} runs (${nf(x.key,x.e)})</div></div>`).join('');
+  const g=k=>out.find(x=>x.key===k),better=out.filter(x=>x.good).length,worse=out.filter(x=>x.good===false).length;
+  L.innerHTML=`Last ${n} ${DIFF==='All'?'':esc(DIFF)+' '}runs against the first ${n}: damage per minute ${span(g('dmg_per_min'))}, health lost per minute ${span(g('hp_per_min'))}, hits per 100 enemies drawn ${span(g('hits_per_100_aggro'))}, downs per hour ${span(g('downs_per_hour'))}. Better on ${better}, worse on ${worse} of ${out.length} measures.`;
 }
-
-function chart(el,key,up){
-  const rows=RUNS.map((r,i)=>({...r,i:i+1,v:+r[key]}));
+function chart(el,key){
+  const rows=CUR.runs.map((r,i)=>({...r,i:i+1,v:+r[key]||0}));
   el.replaceChildren();
   const W=el.clientWidth||330,H=190;
   const svg=d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`);
   const tip=d3.select(el).append('div').attr('class','tip').style('display','none');
   const y=d3.scaleLinear().domain([0,(d3.max(rows,r=>r.v)||1)*1.12]).nice(4);
-  const yf=key==='dmg_per_min'?d3.format('~s'):d3.format('~g');
+  const yf=BIG.has(key)?d3.format('~s'):d3.format('~g');
   const probe=svg.append('text').text(yf(y.domain()[1]));const ml=Math.ceil(probe.node().getComputedTextLength()||28)+10;probe.remove();
   const m={t:8,r:10,b:26,l:ml};y.range([H-m.b,m.t]);
   const x=d3.scalePoint().domain(rows.map(r=>r.i)).range([m.l+8,W-m.r-8]);
@@ -94,13 +121,13 @@ function chart(el,key,up){
   svg.append('g').selectAll('line').data(y.ticks(4)).join('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',d=>y(d)).attr('y2',d=>y(d)).style('stroke','var(--grid)');
   svg.append('g').selectAll('text').data(y.ticks(4)).join('text').attr('x',m.l-6).attr('y',d=>y(d)).attr('dy','.32em').attr('text-anchor','end').text(yf);
   svg.append('g').selectAll('text').data(rows.filter(r=>(r.i-1)%every===0)).join('text').attr('x',d=>x(d.i)).attr('y',H-8).attr('text-anchor','middle').text(d=>d.i);
-  const au=rows.filter(r=>r.difficulty==='Auric');
-  if(au.length>1){const mx=d3.mean(au,r=>r.i),my=d3.mean(au,r=>r.v),sxx=d3.sum(au,r=>(r.i-mx)**2),b=sxx?d3.sum(au,r=>(r.i-mx)*(r.v-my))/sxx:0,x0=au[0].i,x1=au[au.length-1].i;
+  const sel=rows.filter(inDiff);
+  if(sel.length>1){const mx=d3.mean(sel,r=>r.i),my=d3.mean(sel,r=>r.v),sxx=d3.sum(sel,r=>(r.i-mx)**2),b=sxx?d3.sum(sel,r=>(r.i-mx)*(r.v-my))/sxx:0,x0=sel[0].i,x1=sel[sel.length-1].i;
     svg.append('line').attr('x1',x(x0)).attr('x2',x(x1)).attr('y1',y(my+b*(x0-mx))).attr('y2',y(my+b*(x1-mx))).style('stroke','var(--ref)').style('stroke-width',2).style('stroke-dasharray','5 4');}
-  svg.append('path').datum(au).attr('fill','none').style('stroke','var(--accent)').style('stroke-width',2).style('opacity',.4).attr('d',d3.line().x(d=>x(d.i)).y(d=>y(d.v)));
+  svg.append('path').datum(sel).attr('fill','none').style('stroke','var(--accent)').style('stroke-width',2).style('opacity',.4).attr('d',d3.line().x(d=>x(d.i)).y(d=>y(d.v)));
   svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx',d=>x(d.i)).attr('cy',d=>y(d.v)).attr('r',4.5)
-    .style('fill',d=>d.difficulty==='Auric'?'var(--accent)':'var(--panel)').style('stroke',d=>d.difficulty==='Auric'?'var(--panel)':'var(--accent)').style('stroke-width',2);
-  const show=(ev,d)=>{tip.style('display',null).html('');tip.append('b').text(nf(key==='dmg_per_min'?key:'x',d.v));
+    .style('fill',d=>inDiff(d)?'var(--accent)':'var(--panel)').style('stroke',d=>inDiff(d)?'var(--panel)':'var(--accent)').style('stroke-width',2);
+  const show=(ev,d)=>{tip.style('display',null).html('');tip.append('b').text(nf(key,d.v));
     tip.append('span').text('#'+d.i+' · '+when(d.date)+' · '+d.mission+' ('+d.difficulty+', '+d.result+')');
     const tw=tip.node().offsetWidth,left=Math.max(0,Math.min(W-tw,x(d.i)-tw/2));tip.style('left',left+'px').style('top',Math.max(0,y(d.v)-tip.node().offsetHeight-12)+'px');};
   svg.append('g').selectAll('circle').data(rows).join('circle').attr('cx',d=>x(d.i)).attr('cy',d=>y(d.v)).attr('r',14).style('fill','transparent')
@@ -109,24 +136,31 @@ function chart(el,key,up){
 function charts(){
   for(const [id,list] of [['g-off',OFF],['g-def',DEF]]){
     const g=document.getElementById(id);
-    if(!g.children.length) g.innerHTML=list.map(([k,l])=>`<div class="card"><h3>${l}</h3><div class="plot" data-k="${k}" role="img" aria-label="${l} for each Arbitrator mission over time"></div></div>`).join('');
+    if(!g.children.length) g.innerHTML=list.map(([k,l])=>`<div class="card"><h3>${l}</h3><div class="plot" data-k="${k}" role="img" aria-label="${l} for each mission with this build over time"></div></div>`).join('');
   }
   document.querySelectorAll('.plot').forEach(el=>chart(el,el.dataset.k));
 }
-function tables(missions){
-  const cols=[['#',(r,i)=>i+1],['Date',r=>when(r.date),1],['Mission',r=>r.mission,1],['Difficulty',r=>r.difficulty,1],['Result',r=>r.result,1],['Minutes',r=>r.minutes.toFixed(1)],['Damage/min',r=>d3.format(',')(r.dmg_per_min)],['Team dmg %',r=>r.dmg_share],['Health lost/min',r=>r.hp_per_min],['Hits/100 drawn',r=>r.hits_per_100_aggro],['Downs',r=>r.downs],['Disabled',r=>r.disabled]];
+function buildTable(){
+  const cols=[['#',(r,i)=>i+1],['Date',r=>when(r.date),1],['Mission',r=>r.mission,1],['Difficulty',r=>r.difficulty,1],['Result',r=>r.result,1],['Level',r=>(r.points_estimated?'~':'')+r.points],['Minutes',r=>r.minutes.toFixed(1)],['Damage/min',r=>d3.format(',')(r.dmg_per_min)],['Team dmg %',r=>r.dmg_share],['Health lost/min',r=>r.hp_per_min],['Hits/100 drawn',r=>r.hits_per_100_aggro],['Downs',r=>r.downs],['Disabled',r=>r.disabled]];
   document.getElementById('t-arb').innerHTML='<thead><tr>'+cols.map(c=>`<th class="${c[2]?'l':''}">${c[0]}</th>`).join('')+'</tr></thead><tbody>'+
-    RUNS.map((r,i)=>'<tr>'+cols.map(c=>`<td class="${c[2]?'l':''}">${esc(c[1](r,i))}</td>`).join('')+'</tr>').join('')+'</tbody>';
+    CUR.runs.map((r,i)=>'<tr>'+cols.map((c,j)=>`<td class="${c[2]?'l':''}">${j===2?`<a href="mission_logs/${encodeURIComponent(r.file)}.html">${esc(c[1](r,i))}</a>`:esc(c[1](r,i))}</td>`).join('')+'</tr>').join('')+'</tbody>';
+}
+function allTable(missions){
   const m=missions.slice().reverse();
   document.getElementById('t-all').innerHTML='<thead><tr><th class="l">Date</th><th class="l">Mission</th><th class="l">Character</th><th class="l">Difficulty</th><th class="l">Result</th><th>Time</th></tr></thead><tbody>'+
     m.map(r=>`<tr><td class="l">${esc(when(r.date))}</td><td class="l"><a href="mission_logs/${encodeURIComponent(r.file)}.html">${esc(r.mission)}</a></td><td class="l">${esc(r.character)}</td><td class="l">${esc(r.difficulty)}</td><td class="l">${esc(r.result)}</td><td>${esc(r.duration)}</td></tr>`).join('')+'</tbody>';
 }
-Promise.all([fetch('data/arbitrator.json',{cache:'no-store'}).then(r=>r.json()),fetch('data/missions.json',{cache:'no-store'}).then(r=>r.json())]).then(([a,m])=>{
-  RUNS=a.rows.slice().sort((x,y)=>x.date<y.date?-1:1);
-  tiles();charts();tables(m);
+function select(g,d){CUR=g;DIFF=d||mostPlayed(g.runs);renderTabs();tiles();charts();buildTable();if(location.hash!=='#'+g.id)history.replaceState(null,'','#'+g.id);}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(GROUPS.find(g=>g.id===b.dataset.id));});
+document.getElementById('diffs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(CUR,b.dataset.d);});
+addEventListener('hashchange',()=>{const g=GROUPS.find(g=>'#'+g.id===location.hash);if(g&&g!==CUR)select(g);});
+Promise.all([fetch('data/runs.json',{cache:'no-store'}).then(r=>r.json()),fetch('data/missions.json',{cache:'no-store'}).then(r=>r.json())]).then(([a,m])=>{
+  GROUPS=groupsFrom(a.rows);allTable(m);
+  if(!GROUPS.length){document.getElementById('lede').textContent='No missions at level 20+ yet.';return;}
+  select(GROUPS.find(g=>'#'+g.id===location.hash)||GROUPS[0]);
   const last=m.length?m[m.length-1].date:null;document.getElementById('stamp').textContent=last?'Latest mission: '+when(last)+'. Updated automatically from the Steam Deck after each game.':'';
   let w=innerWidth;new ResizeObserver(()=>{if(innerWidth!==w){w=innerWidth;charts();}}).observe(document.body);
-}).catch(e=>{document.getElementById('lede').innerHTML='<span class="err">Could not load the data files.</span>';});
+}).catch(e=>{document.getElementById('lede').innerHTML='<span class="err">Could not load the data files.</span>';console.error(e);});
 }
 </script>
 </body>

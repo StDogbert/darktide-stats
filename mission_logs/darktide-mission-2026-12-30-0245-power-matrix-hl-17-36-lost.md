@@ -2,6 +2,7 @@
 
 Mission: Power Matrix HL-17-36 | Heresy | 11:54 | lost | modifier: waves_of_specials_01 | 2026-12-30 02:45:02
 I am **Chumley (Ogryn)**.
+Build: Loyal Protector · Feel No Pain · Frag Bomb · Stay Close! | talent points: 29
 
 | Stat | Magnus (Ogryn) | Chumley (Ogryn) | BigOgreboypunching (Ogryn) | Bobbles (Ogryn) |
 |---|---|---|---|---|

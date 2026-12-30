@@ -2,6 +2,7 @@
 
 Mission: Archivum Sycorax | Damnation | 28:21 | won | modifier: player_journey_012_A | 2026-12-30 15:54:54
 I am **Chumley (Ogryn)**.
+Build: Loyal Protector · Feel No Pain · Frag Bomb · Stay Close! | talent points: 30
 
 | Stat | Chumley (Ogryn) | Solaire (Zealot) | Clea (dauntless) | Wladimir (Psyker) |
 |---|---|---|---|---|

@@ -2,6 +2,7 @@
 
 Mission: Warren 6-19 | Damnation | 27:29 | won | modifier: default | 2026-12-30 02:18:49
 I am **Chumley (Ogryn)**.
+Build: Loyal Protector · Feel No Pain · Frag Bomb · Stay Close! | talent points: 29
 
 | Stat | Voltageist (Skitarii) | Repentia-Ophelia (dauntless) | Hubertus (Veteran) | Chumley (Ogryn) |
 |---|---|---|---|---|

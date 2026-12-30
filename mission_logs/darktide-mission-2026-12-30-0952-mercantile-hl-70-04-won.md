@@ -2,6 +2,7 @@
 
 Mission: Mercantile HL-70-04 | Heresy | 27:35 | won | modifier: saints_grudge_core_more_res | 2026-12-30 09:52:05
 I am **Chumley (Ogryn)**.
+Build: Loyal Protector · Feel No Pain · Frag Bomb · Stay Close! | talent points: 30
 
 | Stat | BUFOMAN (Hive Scum) | Chumley (Ogryn) | MacZ (Veteran) | Birgitta (dauntless) |
 |---|---|---|---|---|

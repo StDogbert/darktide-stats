@@ -2,6 +2,7 @@
 
 Mission: Enclavum Baross | Auric | 24:53 | won | modifier: story_spillway_02 | 2026-12-30 17:56:57
 I am **Dilbert (Arbitrator)**.
+Build: Break the Line · Execution Order · Remote Detonation · Part of the Squad | talent points: 30
 
 | Stat | Kheine (Veteran) | Smasha (Ogryn) | Poposito (Hive Scum) | Dilbert (Arbitrator) |
 |---|---|---|---|---|

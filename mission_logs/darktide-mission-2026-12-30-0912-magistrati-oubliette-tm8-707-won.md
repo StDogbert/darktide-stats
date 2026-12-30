@@ -2,6 +2,7 @@
 
 Mission: Magistrati Oubliette TM8-707 | Heresy | 14:42 | won | modifier: default | 2026-12-30 09:12:08
 I am **Chumley (Ogryn)**.
+Build: Loyal Protector · Feel No Pain · Frag Bomb · Stay Close! | talent points: 30
 
 | Stat | Serena-xerox (dauntless) | Chumley (Ogryn) | Ciaphas (Zealot) | Nek-Kraker (Ogryn) |
 |---|---|---|---|---|

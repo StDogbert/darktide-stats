@@ -2,6 +2,7 @@
 
 Mission: Ascension Riser 31 | Damnation | 30:30 | won | modifier: player_journey_011_B | 2026-12-30 15:08:56
 I am **Chumley (Ogryn)**.
+Build: Loyal Protector · Feel No Pain · Frag Bomb · Stay Close! | talent points: 30
 
 | Stat | Dorfan (Zealot) | Chumley (Ogryn) | Tademar [BOT] (Veteran) | Feline-C19 (Skitarii) |
 |---|---|---|---|---|

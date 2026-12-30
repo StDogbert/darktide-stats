@@ -2,6 +2,7 @@
 
 Mission: Rolling Steel | Heresy | 09:13 | won | modifier: story_nomansland_01 | 2026-12-30 08:12:53
 I am **Chumley (Ogryn)**.
+Build: Loyal Protector · Feel No Pain · Frag Bomb · Stay Close! | talent points: 30
 
 | Stat | Chumley (Ogryn) | Kasstilliana (dauntless) | cykeria (Psyker) | YRQ (Zealot) |
 |---|---|---|---|---|

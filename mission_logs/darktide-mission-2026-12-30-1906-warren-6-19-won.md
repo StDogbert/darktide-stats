@@ -2,6 +2,7 @@
 
 Mission: Warren 6-19 | Auric | 29:45 | won | modifier: ventilation_purge_with_snipers_01 | 2026-12-30 19:06:09
 I am **Chumley (Ogryn)**.
+Build: Point-Blank Barrage · Burst Limiter Override · Bombs Away! · Coward Culling | talent points: 30
 
 | Stat | Vargen (dauntless) | Tank (Ogryn) | VesperaVorn (Hive Scum) | Chumley (Ogryn) |
 |---|---|---|---|---|

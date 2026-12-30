@@ -2,6 +2,7 @@
 
 Mission: Silo Cluster 18-66/a | Damnation | 20:28 | won | modifier: player_journey_02 | 2026-12-30 16:33:38
 I am **Chumley (Ogryn)**.
+Build: Point-Blank Barrage · Burst Limiter Override · Bombs Away! · Coward Culling | talent points: 30
 
 | Stat | Krogg (Ogryn) | Chumley (Ogryn) | Dredd (Arbitrator) | Ruby (dauntless) |
 |---|---|---|---|---|
