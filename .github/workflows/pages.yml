@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    runs-on: [self-hosted, darktide-deck]
+    runs-on: [darktide-deck]
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
