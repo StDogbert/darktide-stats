@@ -304,5 +304,77 @@
 "duration": "30:02",
 "result": "won",
 "character": "Dilbert (Arbitrator)"
+},
+{
+"file": "darktide-mission-2026-12-30-2337-chasm-station-hl-16-11-won",
+"date": "2026-12-30T23:37:26",
+"mission": "Chasm Station HL-16-11",
+"difficulty": "Auric",
+"duration": "15:08",
+"result": "won",
+"character": "Dilbert (Arbitrator)"
+},
+{
+"file": "darktide-mission-2026-12-31-0057-spillway-lost",
+"date": "2026-12-31T00:57:05",
+"mission": "Spillway",
+"difficulty": "Auric",
+"duration": "15:00",
+"result": "lost",
+"character": "Dilbert (Arbitrator)"
+},
+{
+"file": "darktide-mission-2026-12-31-0114-silo-cluster-18-66-a-lost",
+"date": "2026-12-31T01:14:36",
+"mission": "Silo Cluster 18-66/a",
+"difficulty": "Auric",
+"duration": "00:03",
+"result": "lost",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-31-0122-magistrati-oubliette-tm8-707-lost",
+"date": "2026-12-31T01:22:51",
+"mission": "Magistrati Oubliette TM8-707",
+"difficulty": "Auric",
+"duration": "05:53",
+"result": "lost",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-31-0148-chasm-logistratum-won",
+"date": "2026-12-31T01:48:30",
+"mission": "Chasm Logistratum",
+"difficulty": "Havoc 3",
+"duration": "14:49",
+"result": "won",
+"character": "Dilbert (Arbitrator)"
+},
+{
+"file": "darktide-mission-2026-12-31-0240-chasm-logistratum-won",
+"date": "2026-12-31T02:40:19",
+"mission": "Chasm Logistratum",
+"difficulty": "Havoc 6",
+"duration": "23:45",
+"result": "won",
+"character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2026-12-31-0326-relay-station-trs-150-won",
+"date": "2026-12-31T03:26:47",
+"mission": "Relay Station TRS-150",
+"difficulty": "Havoc 5",
+"duration": "14:50",
+"result": "won",
+"character": "Dilbert (Arbitrator)"
+},
+{
+"file": "darktide-mission-2026-12-31-0353-clandestium-gloriana-won",
+"date": "2026-12-31T03:53:04",
+"mission": "Clandestium Gloriana",
+"difficulty": "Havoc 6",
+"duration": "21:44",
+"result": "won",
+"character": "Dilbert (Arbitrator)"
 }
 ]
