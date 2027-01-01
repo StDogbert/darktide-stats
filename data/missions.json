@@ -412,5 +412,14 @@
 "duration": "23:22",
 "result": "won",
 "character": "Chumley (Ogryn)"
+},
+{
+"file": "darktide-mission-2027-01-02-0051-consignment-yard-hl-17-36-won",
+"date": "2027-01-02T00:51:02",
+"mission": "Consignment Yard HL-17-36",
+"difficulty": "Malice",
+"duration": "16:44",
+"result": "won",
+"character": "Dogbert (Psyker)"
 }
 ]
