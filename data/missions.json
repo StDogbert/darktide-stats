@@ -403,5 +403,14 @@
 "duration": "28:46",
 "result": "won",
 "character": "Dilbert (Arbitrator)"
+},
+{
+"file": "darktide-mission-2027-01-01-1336-consignment-yard-hl-17-36-won",
+"date": "2027-01-01T13:36:59",
+"mission": "Consignment Yard HL-17-36",
+"difficulty": "Auric",
+"duration": "23:22",
+"result": "won",
+"character": "Chumley (Ogryn)"
 }
 ]
