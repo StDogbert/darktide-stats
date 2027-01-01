@@ -421,5 +421,14 @@
 "duration": "16:44",
 "result": "won",
 "character": "Dogbert (Psyker)"
+},
+{
+"file": "darktide-mission-2027-01-02-0151-spillway-lost",
+"date": "2027-01-02T01:51:22",
+"mission": "Spillway",
+"difficulty": "Uprising",
+"duration": "22:11",
+"result": "lost",
+"character": "Dilbert (Arbitrator)"
 }
 ]
