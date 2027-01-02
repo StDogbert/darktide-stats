@@ -430,5 +430,14 @@
 "duration": "22:11",
 "result": "lost",
 "character": "Dilbert (Arbitrator)"
+},
+{
+"file": "darktide-mission-2027-01-02-0325-excise-vault-spireside-13-won",
+"date": "2027-01-02T03:25:30",
+"mission": "Excise Vault Spireside-13",
+"difficulty": "Auric",
+"duration": "27:20",
+"result": "won",
+"character": "Dilbert (Arbitrator)"
 }
 ]
